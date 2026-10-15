@@ -45,3 +45,4 @@ sequenceDiagram
 - A skill hands over to the other rather than doing its work. `map-project` never builds, and `develop-project` never changes the map on its own.
 - A skill that can't do its job says so, and says what would: `develop-project` in a project without a map offers `map-project`.
 - The skills behave the same in every host.
+- **Every change to what an agent loads raises the plugin's version**, so a host that installed the skills sees the update.

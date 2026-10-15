@@ -201,6 +201,28 @@ def a_record_is_never_edited():
 
 
 @check
+def every_change_to_what_an_agent_loads_raises_the_version():
+    """docs/interfaces/SKILLS.md: every change to what an agent loads raises the plugin's version."""
+    base = subprocess.run(["git", "-C", str(ROOT), "merge-base", "HEAD", "main"],
+                          capture_output=True, text=True).stdout.strip()
+    if not base:
+        return []  # no main to compare with
+    changed = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", base, "--",
+                              "skills", ".claude-plugin"], capture_output=True, text=True).stdout.split()
+    if not changed:
+        return []
+    old = subprocess.run(["git", "-C", str(ROOT), "show", f"{base}:.claude-plugin/plugin.json"],
+                         capture_output=True, text=True).stdout
+    def version(text):
+        m = re.search(r'"version"\s*:\s*"(\d+)\.(\d+)\.(\d+)"', text)
+        return tuple(map(int, m.groups())) if m else None
+    new = version((ROOT / ".claude-plugin" / "plugin.json").read_text())
+    if new is None or (version(old) is not None and new <= version(old)):
+        return [f"{', '.join(changed)} changed since main, but plugin.json's version wasn't raised"]
+    return []
+
+
+@check
 def agent_instructions_point_at_the_map():
     """docs/interfaces/DOCS.md: a project's agent instructions point at its map."""
     found = [p for p in (ROOT / "AGENTS.md", ROOT / "CLAUDE.md")
