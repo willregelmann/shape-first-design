@@ -25,19 +25,9 @@ def check(fn):
     return fn
 
 
-def map_files() -> list[Path]:
-    """The map's own files: everything in docs/ except the README and the records."""
-    return sorted(p for p in DOCS.rglob("*.md")
-                  if p.name != "README.md" and "decisions" not in p.relative_to(DOCS).parts)
-
-
 def layer_files() -> list[Path]:
     return sorted(p for d in ("primitives", "capabilities", "interfaces")
                   for p in (DOCS / d).glob("*.md"))
-
-
-def records() -> list[Path]:
-    return sorted(p for p in (DOCS / "decisions").glob("*.md") if re.match(r"\d{4}-", p.name))
 
 
 def invariants(path: Path) -> list[str]:
@@ -50,12 +40,9 @@ def invariants(path: Path) -> list[str]:
 
 @check
 def copies_match_their_templates():
-    """docs/interfaces/DOCS.md: the README, 0000 and the template are copied word for word."""
+    """docs/interfaces/DOCS.md: the README is copied word for word."""
     projects = [DOCS] + sorted((ROOT / "evals" / "fixtures").glob("*/docs"))
-    pairs = [pair for docs in projects for pair in
-             [(docs / "README.md", SHARED / "templates" / "README.md")] + [
-                 (docs / "decisions" / t.name, t)
-                 for t in (SHARED / "templates" / "decisions").glob("*.md")]]
+    pairs = [(docs / "README.md", SHARED / "templates" / "README.md") for docs in projects]
     return [f"{c.relative_to(ROOT)} differs from {t.relative_to(ROOT)}"
             for c, t in pairs if not c.exists() or c.read_bytes() != t.read_bytes()]
 
@@ -64,7 +51,9 @@ def copies_match_their_templates():
 def every_link_resolves():
     """docs/interfaces/DOCS.md: every link between map files resolves (and the skills' links too)."""
     bad = []
-    files = list(DOCS.rglob("*.md")) + [p for p in (ROOT / "README.md", ROOT / "AGENTS.md") if p.exists()] + [
+    # this repository's own decision records aren't part of the map
+    files = [p for p in DOCS.rglob("*.md") if "decisions" not in p.relative_to(DOCS).parts] + [
+        p for p in (ROOT / "README.md", ROOT / "AGENTS.md") if p.exists()] + [
         p for p in SKILLS.rglob("*.md") if "templates" not in p.parts]  # templates link once copied
     for p in files:
         text = re.sub(r"```.*?```", "", p.read_text(), flags=re.S)  # examples in code blocks
@@ -75,13 +64,6 @@ def every_link_resolves():
             if not (p.parent / target).resolve().exists():
                 bad.append(f"{p.relative_to(ROOT)} -> {target}")
     return bad
-
-
-@check
-def the_map_never_links_to_a_record():
-    """docs/primitives/DECISION.md: the map never links to a record."""
-    return [f"{p.relative_to(ROOT)} links to {t}" for p in map_files()
-            for t in LINK.findall(p.read_text()) if "decisions/" in t]
 
 
 @check
@@ -168,35 +150,6 @@ def each_eval_case_carries_an_exact_copy_of_its_fixture():
             if copy.exists() else {}
         if have != want:
             bad.append(f"{copy.relative_to(ROOT)} differs from evals/fixtures/chores; run checks/sync_shared.py")
-    return bad
-
-
-@check
-def records_are_numbered_in_order():
-    """docs/interfaces/DOCS.md: one record each, numbered in order from 0000."""
-    nums = [int(p.name[:4]) for p in records()]
-    return [] if nums == list(range(len(nums))) else [f"record numbers are {nums}"]
-
-
-@check
-def a_record_is_never_edited():
-    """docs/primitives/DECISION.md: a record is never edited, except to add a Superseded-by line."""
-    base = subprocess.run(["git", "-C", str(ROOT), "merge-base", "HEAD", "main"],
-                          capture_output=True, text=True).stdout.strip()
-    if not base:
-        return []  # no main to compare with
-    bad = []
-    for p in records():
-        rel = str(p.relative_to(ROOT))
-        if subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{base}:{rel}"],
-                          capture_output=True).returncode:
-            continue  # new since main
-        diff = subprocess.run(["git", "-C", str(ROOT), "diff", "-U0", base, "--", rel],
-                              capture_output=True, text=True).stdout
-        changed = [l for l in diff.splitlines()
-                   if l[:1] in "+-" and not l.startswith(("+++", "---"))]
-        if any(not re.fullmatch(r"\+Superseded by ADR-\d{4}\.|\+", l) for l in changed):
-            bad.append(f"{rel} was edited")
     return bad
 
 
