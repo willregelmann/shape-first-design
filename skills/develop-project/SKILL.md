@@ -105,7 +105,7 @@ Report the change in a few sentences, then, invariant by invariant, what was tou
 | Invariant | Map file | Check | Result |
 |---|---|---|---|
 
-Results are **passes**, **fails** (with output), or **unchecked** (with why). Then list every change made to the map, each landed as its own commit, so the owner can reverse it, anything that needs the owner (the intent, or what's out or deferred), and anything in the map that looked wrong.
+Results are **passes**, **fails** (with output), or **unchecked** (with why). Then list every change made to the map, file by file, so the owner can see and reverse it, anything that needs the owner (the intent, or what's out or deferred), and anything in the map that looked wrong.
 
 ## Auditing a Project
 

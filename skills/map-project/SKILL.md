@@ -234,7 +234,7 @@ A project with code but no map gets the same map a new project would, through th
 
 When the map exists, it is the project's, so a new feature changes the map in place. There is no per-feature file. Work in `develop-project` that changes what the project is comes here, and goes back once the map says the new thing.
 
-Once a project is mapped, changes don't wait for the owner. Make them, land each as its own commit, and list them in the report so the owner can reverse any of them. Only the intent, and what's deliberately out or deferred, still need the owner.
+Once a project is mapped, changes don't wait for the owner. Make them, and list each one in the report, file by file, so the owner can see and reverse any of them. Only the intent, and what's deliberately out or deferred, still need the owner.
 
 1. Read the whole map first. If `docs/README.md` is missing, copy it from the template. If it differs from the template, show the owner the difference and ask before replacing it.
 2. Say which layer the change lands in. Most features add or change a primitive. A change to `INTENT.md` means it's becoming a different project, so confirm that with the owner explicitly, and do the same for anything deliberately out or deferred.

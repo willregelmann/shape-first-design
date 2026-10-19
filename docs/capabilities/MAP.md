@@ -14,4 +14,4 @@ Deciding what the project is takes judgment, and some calls only the owner can m
 - Mapping stops at the map. It never picks a stack, writes a plan or writes code.
 - Once mapped, a project's agent instructions point at its map, so any agent working in the project finds it.
 - A change to a mapped project changes the map in place. There is never a per-feature map.
-- **Once mapped, the map changes without waiting for the owner, and never quietly.** Each change is listed in the report of the work and lands as its own commit, so the owner can reverse it. The intent, and what's deliberately out or deferred, change only with the owner.
+- **Once mapped, the map changes without waiting for the owner, and never quietly.** Each change is listed in the report of the work, file by file, so the owner can see it and reverse it. The intent, and what's deliberately out or deferred, change only with the owner.

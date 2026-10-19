@@ -51,8 +51,7 @@ def copies_match_their_templates():
 def every_link_resolves():
     """docs/interfaces/DOCS.md: every link between map files resolves (and the skills' links too)."""
     bad = []
-    # this repository's own decision records aren't part of the map
-    files = [p for p in DOCS.rglob("*.md") if "decisions" not in p.relative_to(DOCS).parts] + [
+    files = list(DOCS.rglob("*.md")) + [
         p for p in (ROOT / "README.md", ROOT / "AGENTS.md") if p.exists()] + [
         p for p in SKILLS.rglob("*.md") if "templates" not in p.parts]  # templates link once copied
     for p in files:

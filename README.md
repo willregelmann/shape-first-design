@@ -44,7 +44,7 @@ Each file is a short description followed by a list of invariants. An invariant 
 
 The map says what holds. It carries no reasoning: a project keeps its reasons wherever it likes, in decision records or anywhere else, and the skills respect them but neither require nor template them.
 
-The skill drafts and you correct. It asks only what you alone know: who it's for, what would make it pointless, what it must work with, and which of two reasonable shapes you want. Once a project is mapped, the map changes as the project does without waiting for you: every change lands as its own commit and is listed in the report, so you can reverse it. Only the intent, and what's deliberately out or deferred, still come to you.
+The skill drafts and you correct. It asks only what you alone know: who it's for, what would make it pointless, what it must work with, and which of two reasonable shapes you want. Once a project is mapped, the map changes as the project does without waiting for you: every change is listed in the report, file by file, so you can see it and reverse it. Only the intent, and what's deliberately out or deferred, still come to you.
 
 ## How They Fit
 
