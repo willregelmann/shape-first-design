@@ -11,7 +11,7 @@ tags:
 
 Find a project's shape with its owner and write it down as a map: `INTENT.md`, `primitives/`, `capabilities/` and `interfaces/` under `docs/`, saying what the project is for, what it's made of, what it does and where the outside touches it, as statements that must always hold.
 
-Capable models write excellent code, but rarely beautiful structure. Structure comes from the abstractions: the few things a project is made of, chosen so that its behaviour follows from them and someone new can hold the whole of it in mind. Good code and an intuitive model go together, so finding that model is the design. The map's main job is to find those abstractions with the owner and fix them, so every build shares the same core.
+The goal is an elegant system: one you'd be comfortable explaining to someone who already knows its stack. Capable models write excellent code, but rarely elegant structure, because structure comes from the abstractions: the few things a project is made of, how they meet, and how what it does combines. Good code and an intuitive model go together, so finding that model is the design. The map's main job is to find those abstractions with the owner and fix them, so every build shares the same core. [Elegance](#elegance), in the shared rules, says what to aim for: seams that tell a story, capabilities that multiply, and primitives a builder recognises.
 
 The map must be **enough, on its own, for a capable agent to build a working project of the right shape**, and readable by anyone who wants to understand the project without reading its code. It fixes the core and leaves the rest open. Two builders given only the map should produce the same core, with the same names and the same boundaries, on whatever stack each one chose.
 
@@ -114,6 +114,8 @@ Propose the list before writing files: each name, one line on what it is, and wh
 - **Collapse hard.** For every pair, ask if they're different kinds of thing, or the same kind in different circumstances. If what separates them is how they came to be or how they're connected, they're one primitive, and its description says so. An observation, a belief and a concept are all memories. A prepared slide and one sketched ten seconds ago are both slides.
 - **Don't collapse one word with two meanings.** Before merging, check the opposite case: the same word meaning different things in different parts of the project. If a "policy" as billing sees it and a "policy" as underwriting sees it hold different things and follow different rules, they are two primitives, even when they share an identity. Give each its own name, and say in each description how it relates to the other. If many words split this way, the idea may be more than one project. Say so to the owner.
 - **Find the idea the rest follows from.** Look for the one statement about a primitive that many of its rules follow from. "How much a memory is believed is never stored: it's read off its evidence" explains why belief fades, why it can always be explained, why recalling a memory never changes it, and why recalibrating never rewrites the record. A primitive with an idea like that needs few invariants. One that needs a long list of unrelated rules is probably the wrong abstraction, so look again before adding more.
+- **Tell the story.** Put the project's story in front of the owner with the list: a few sentences using only the primitives' names and their seams, what each one is to the ones it meets. It's the fastest way for them to see whether the shape is right. If it needs an "except", or a primitive only fits in as an aside, move the seam before writing any file. Don't annotate it.
+- **Prefer the thing a builder recognises.** When a primitive could be cut as something familiar, such as a schedule, a turn or a ledger of who did what, or as something only this project has, the familiar one is usually right. A private abstraction makes every build invent machinery for it.
 - **Name the concept that keeps turning up.** When the same record, condition or relationship appears in several files, a primitive is often missing. Name it and give it a file.
 - **A thing, not a view of one.** What a thing looks like in one moment or to one reader, such as a memory as it comes to mind or a deck as it appears on screen, is a view of a primitive, not a primitive. Its rules belong to the capability or interface that produces the view.
 - **Not primitives:** a field of something else, a storage structure, a screen, or anyone who uses the project. A person is never a primitive. What the project keeps about them can be: the user isn't a primitive, but their mind is.
@@ -124,7 +126,7 @@ Each file:
 # <Noun>
 
 <What it is, in everyday terms. What it gathers or separates. Which things that look
-different are really this same kind of thing.>
+different are really this same kind of thing. What it is to the primitives it meets.>
 
 <The idea the rest follows from, when there is one.>
 
@@ -159,6 +161,7 @@ that call. That Y happens is fixed.">
 ```
 
 - **Fold before you add.** Check each candidate's invariants. If they're all about one primitive, how it begins, changes or ends, they belong in that primitive's file and the candidate isn't a capability. Recording a memory, revising belief in it and forgetting it all turned out to be Memory. Consolidating many memories in the background didn't.
+- **Look for the multiplier.** For each candidate, say what it works on that another capability produces, and what it produces that another works on. Show the owner what the combinations do that no one capability does. A capability that feeds nothing and is fed by nothing serves one feature: check whether it's a general capability under a specific name, or part of a primitive. Two capabilities doing the same work on different things are usually one.
 - **Say where judgment lives.** When a person or a model decides something, name who decides, and then state what is guaranteed whatever they decide. This is what lets a build leave room for judgment without leaving room for silence.
 - Look for: what it never does, what stays true if it runs twice, what happens when it fails, what it leaves untouched, when it runs and when it mustn't.
 - **A capability can be deferred.** Write `**Deferred.**` under its description and record only the guardrails that are already settled.
@@ -204,6 +207,9 @@ Read the whole map once, as a builder who has nothing else.
 - **Few rules per idea.** A file past ten invariants, or one whose invariants don't share an idea, is where an abstraction is missing or wrong. Look there before adding anything else.
 - **Primitives are used.** Each one is read or changed by at least one capability or surface. If not, it isn't a primitive or something is missing.
 - **Capabilities are reachable.** Each one is started and observed through at least one surface.
+- **The story holds.** Retell the project's story from the files alone. Every primitive is in it, every seam reads as one plain relation, and nothing needs an "except".
+- **Capabilities combine.** Each capability's results are something another capability or a surface works on, and what the intent promises comes from how they combine, not from one capability per promise.
+- **Explain it.** Explain the project, from the map alone, to someone who knows how such things are usually built. Anything you'd have to apologise for, define twice or invent a word for is a finding.
 - **The pitch matches the core.** Each promise in `INTENT.md` is held up by at least one invariant, and you can name the invariants that stop the failure sentence from coming true. What the primitives turned out to make distinctive is what `INTENT.md` leads with. If the most interesting things in the map aren't in the pitch, redraft the pitch with the owner.
 - **Timing is said.** Each invariant that ties primitives together says whether it holds at every moment or catches up, and by when.
 - **Nothing collides.** No two invariants contradict. The same rule appearing in two files says the same thing.
@@ -215,7 +221,7 @@ Fix what you can settle and ask about the rest in one round. Adding or removing 
 
 ### 7. Hand Off
 
-Report the project in one sentence, the names in each layer, anything deferred, any question left open, and any default you took that the owner didn't explicitly confirm. Don't paste the files back.
+Report the project's story in a few sentences, the names in each layer, anything deferred, any question left open, and any default you took that the owner didn't explicitly confirm. Don't paste the files back.
 
 Before stopping, check that the pointer from Step 2 is still in the project's agent instructions.
 
@@ -252,6 +258,9 @@ Once a project is mapped, changes don't wait for the owner. Make them, and list 
 - **Listing features.** "Supports search" says what's there. An invariant says what must hold about it.
 - **Too many primitives.** Separate primitives for things that differ only in origin or circumstance produce a build with needless types. Collapse them.
 - **One primitive for two meanings.** The reverse of too many primitives. A word that means different things in different parts of the project, merged into one file, gives a build one bloated type that serves every part badly.
+- **Seams that need footnotes.** Primitives that are each sound but meet awkwardly, so the story needs "except" and "but also". Move the seam rather than explaining it.
+- **Capabilities that only add.** One capability per feature, each feeding nothing, gives a project that grows by addition and never by combination. Look for the general capability under the specific ones.
+- **A private abstraction.** A primitive so particular that no ordinary type or pattern carries it makes every build invent machinery. Look for the familiar thing it really is.
 - **A view as a primitive.** How a thing appears in one moment is produced by a capability or a surface. Making it a primitive doubles the thing.
 - **Interfaces named after people.** "User" and "Agent" name who's there, not what they touch, and the rules inside end up belonging elsewhere. Name the surface.
 - **A dependency as an interface.** A model or service the project calls is not a surface. Its rules belong with the work that uses it.
@@ -267,6 +276,7 @@ Once a project is mapped, changes don't wait for the owner. Make them, and list 
 
 ## Key Principles
 
+- **Elegance is the goal.** You'd be comfortable explaining the system to someone who knows the stack: its seams tell a story, its capabilities multiply, and nothing in it is homemade where something familiar would do.
 - **The core is the design.** The primitives are the abstractions every build shares. Get them right and the rest follows. Leave them open and each build invents its own.
 - **The map is enough, and no more.** Enough for a capable builder to get the core right, and open about everything around it.
 - **Invariants over instructions.** Say what must stay true and let the builder find the way there. Statements about what holds survive a rewrite. Statements about how to build it don't.
@@ -296,6 +306,7 @@ Both skills, `map-project` and `develop-project`, follow these rules. This file 
 | **Shape** | The model a person holds of a project: the few things it's made of, each with one idea behind it |
 | **Map** | The shape written down in a project's `docs/`: its intent, primitives, capabilities and interfaces |
 | **Primitive** | A thing the project is made of. The core of the code takes its shape |
+| **Seam** | Where two primitives meet: what one is to the other |
 | **Capability** | A process across primitives that no one primitive owns |
 | **Interface** | A surface where the outside touches the project |
 | **Invariant** | A statement that holds at every moment, in every build |
@@ -303,6 +314,18 @@ Both skills, `map-project` and `develop-project`, follow these rules. This file 
 | **Audit** | Showing whether the code keeps the map, for one change or a whole project |
 
 "User" means someone who uses the project, as in "the user is not nagged". It never means the owner.
+
+### Elegance
+
+The method exists to design elegant systems. **A system is elegant when you'd be comfortable explaining it to someone who already knows its stack.** They'd follow it from a few names, find nothing homemade where something familiar would do, and see why each part is there. A map can't make a system elegant on its own, but a map with the wrong things in it makes sure it won't be.
+
+Three marks, each one a draft or a build can visibly fail:
+
+1. **The seams tell a story.** Told in order, the primitives and their seams are the project's story in a few sentences: "a household shares chores; each chore comes round on a schedule and falls to whoever's turn it is; finishing one passes the turn on." Someone who has heard it can guess the rest. A story that needs an "except", a primitive that only fits in as an aside, or two primitives with nothing to say to each other, means a seam is in the wrong place.
+2. **Capabilities multiply.** Strong capabilities work on what the others produce, so each one added makes the others worth more, and features come out of how they combine. When anything recalled can be consolidated and anything consolidated can be recalled, neither needs a special case for the other. A capability that serves one feature and feeds nothing only adds. Before adding one, look for the feature in a combination of the ones already there.
+3. **Idioms before inventions.** Reach first for what the stack already gives: the language's own types and patterns, the framework's way of doing the thing, a dependency already in use. A homemade version of something the stack has is a cost every reader pays. The map names no stack, so the build keeps this mark. The map's part is primitives a builder recognises, things that ordinary types, records and patterns can carry, never a private abstraction that every build has to invent machinery for.
+
+These marks pull the same way as the rest of the method: few primitives, each with one idea, few capabilities, and invariants that leave the stack open.
 
 ### The Map
 

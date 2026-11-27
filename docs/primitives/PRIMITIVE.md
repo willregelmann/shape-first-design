@@ -8,10 +8,12 @@ Deciding what a project is made of takes judgment. While a project is first mapp
 
 ## Invariants
 
-- **The core of the code takes the primitives' shape.** The same names, the same boundaries, and each primitive's rules held inside it. Everything around the core is the builder's choice.
+- **The core of the code takes the primitives' shape.** The same names, the same boundaries, parts that depend on each other only where their primitives meet, and each primitive's rules held inside it. Everything around the core is the builder's choice.
 - **Things that differ only in how they came to be or how they're connected are one primitive.** An observation and a belief are both memories. A new primitive is never added where an existing one fits.
 - One word that means different things in different parts of a project is two primitives. Each is named, and each says how it relates to the other.
 - A primitive is a thing, never a view of one, a field of one, a storage structure, a screen or a person.
+- **The primitives and their seams tell the project as a short story.** Each seam, what one primitive is to another, reads as one plain relation, and the story needs no "except".
+- It's something a builder recognises, which ordinary types and patterns can carry, never a private abstraction every build has to invent machinery for.
 - **A primitive's [invariants](INVARIANT.md) follow from one idea about it, and stay few.** One that needs a long list of unrelated rules is the wrong abstraction.
 - Its name is the everyday word a person would use for it, and the code uses that word and no synonym.
 - It changes in place, and carries no history and no rationale.

@@ -10,7 +10,7 @@ Deciding what the project is takes judgment, and some calls only the owner can m
 - The owner is asked only what only they know, or where two capable builders would choose differently and the owner would mind. Everything else is left open, and not asked.
 - The layers are settled in order, intent, then primitives, capabilities and interfaces, and no layer is written before the owner agrees to it.
 - An unresolved question stays out of the map and is reported. It's never settled by a guess.
-- Before mapping is done, the whole map is read as a builder with nothing else would read it: every link resolves, every primitive is used, every capability is reached, every promise in the intent is kept, and nothing is built in.
+- Before mapping is done, the whole map is read as a builder with nothing else would read it: every link resolves, every primitive is used, every capability is reached and combines with another, the project's story can be told from its primitives and seams, every promise in the intent is kept, and nothing is built in.
 - Mapping stops at the map. It never picks a stack, writes a plan or writes code.
 - Once mapped, a project's agent instructions point at its map, so any agent working in the project finds it.
 - A change to a mapped project changes the map in place. There is never a per-feature map.

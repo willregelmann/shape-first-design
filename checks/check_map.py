@@ -118,7 +118,8 @@ def each_capability_is_started_by_exactly_one_skill():
 def shared_rules_have_one_source():
     """docs/interfaces/SKILLS.md: a rule both skills rely on has one source, and neither restates it."""
     markers = ["What Counts as an Invariant", "Writing Style", "1. **Always.**",
-               "**Naming a technology.**", "**Across primitives.**", "| **Owner** |"]
+               "**Naming a technology.**", "**Across primitives.**", "| **Owner** |",
+               "**A system is elegant when", "1. **The seams tell a story.**"]
     bad = []
     for skill in sorted(SKILLS.glob("*/SKILL.md")):
         text = re.sub(r"<!-- shared:start.*?<!-- shared:end -->", "", skill.read_text(), flags=re.S)

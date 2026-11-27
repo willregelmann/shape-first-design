@@ -7,7 +7,7 @@ Everything else in the map serves the intent's focus. So the intent is written f
 ## Invariants
 
 - **A project has exactly one intent, and it reads on its own.** It links to nothing and needs nothing else to make sense.
-- It names one focus in one sentence, in the project's own words: a question it keeps answering ("what shape should this have, and does it still have it?") or a promise it keeps.
+- It names one focus in one sentence, in the project's own words: a question it keeps answering ("what's the elegant shape for this, and does it keep it?") or a promise it keeps.
 - **Its failure sentence names an outcome someone could observe**, never a quality: "if agents write code that doesn't mean what the map says", not "if quality suffers".
 - It describes behaviour in broad strokes, never mechanism.
 - Each promise in it is kept by at least one invariant of a [primitive](PRIMITIVE.md), [capability](CAPABILITY.md) or [interface](INTERFACE.md). This catches up by the time any change to the map is finished.
