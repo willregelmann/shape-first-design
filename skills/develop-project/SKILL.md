@@ -31,7 +31,7 @@ Each piece of work delivers:
 | 3 | Build | Code whose core is named and bounded by the primitives |
 | 4 | Audit | A failing-when-broken check for each touched invariant, run and reported |
 | 5 | Reconcile | Code, map and plans agree, in the same change |
-| 6 | Report | What changed, invariant by invariant |
+| 6 | Report | What changed and what it's built from, the invariants it touched, and the map changes |
 
 To audit a whole project against its map rather than make a change, go to [Auditing a Project](#auditing-a-project).
 
@@ -103,12 +103,24 @@ Before finishing, make the code, the map and any plan agree, in the same change:
 
 ### 6. Report
 
-Report the change in a few sentences, the way you'd explain it to someone who knows the stack: what it reuses, which capabilities combine, and anything homemade, with what the stack was missing. If the explanation needs an apology, say so: that's a finding. Then, invariant by invariant, what was touched and how it's checked:
+The report has three parts.
+
+**The change, as you'd explain it to someone who knows the stack.** A few sentences, then a short list of what the change is built from:
+
+- **Reused from the stack:** the language features, standard library modules, framework parts and dependencies it leans on, by name.
+- **Combined:** the capabilities and primitives already in the project that it works through.
+- **Homemade:** anything written where the stack might have had something, each with what the stack was missing. Say "nothing" when there's nothing.
+
+If the explanation needs an apology, say so: that's a finding.
+
+**The invariants**, one by one: what was touched and how it's checked.
 
 | Invariant | Map file | Check | Result |
 |---|---|---|---|
 
-Results are **passes**, **fails** (with output), or **unchecked** (with why). Then list every change made to the map, file by file, so the owner can see and reverse it, anything that needs the owner (the intent, or what's out or deferred), and anything in the map that looked wrong.
+Results are **passes**, **fails** (with output), or **unchecked** (with why).
+
+**The map**: every change made to the map, file by file, so the owner can see and reverse it, anything that needs the owner (the intent, or what's out or deferred), and anything in the map that looked wrong.
 
 ## Auditing a Project
 
