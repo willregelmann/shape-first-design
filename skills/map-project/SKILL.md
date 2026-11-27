@@ -63,7 +63,7 @@ Don't research stacks, libraries or architectures. Research into the problem its
 
 ### 2. Intent
 
-Draft `docs/INTENT.md` from what the owner said, and ask only for what's missing. **Your first reply shows the whole draft pitch, with the questions after it**: fill every gap with a default in the draft rather than asking before drafting. It's an elevator pitch: about ten lines of prose with no sections, no lists and no mechanism. It says, in whatever order and words read best:
+Draft `docs/INTENT.md` from what the owner said, and ask only for what's missing. **Your first reply shows the whole draft pitch, with the questions after it**: fill every gap with a default in the draft rather than asking before drafting. It's an elevator pitch: prose with no sections, no lists and no mechanism. It says, in whatever order and words read best:
 
 - **What the project is**, in a few words, and the one thing that sets it apart.
 - **Its focus, in one sentence:** the question it keeps answering ("what should I have in mind right now?", "did that land?") or the promise it keeps ("nobody has to remember whose turn it is"). Use whichever the project falls into naturally. If no single sentence fits, the idea isn't sharp yet. Keep talking.
@@ -109,7 +109,7 @@ A primitive is a thing the project is made of, and that would exist in any imple
 
 This is the layer that decides whether the structure will be beautiful. Spend the most effort here.
 
-Propose the list before writing files: each name, one line on what it is, and why it's its own thing. Also list what you considered and folded in. Expect three to six.
+Propose the list before writing files: each name, one line on what it is, and why it's its own thing. Also list what you considered and folded in.
 
 - **Collapse hard.** For every pair, ask if they're different kinds of thing, or the same kind in different circumstances. If what separates them is how they came to be or how they're connected, they're one primitive, and its description says so. An observation, a belief and a concept are all memories. A prepared slide and one sketched ten seconds ago are both slides.
 - **Don't collapse one word with two meanings.** Before merging, check the opposite case: the same word meaning different things in different parts of the project. If a "policy" as billing sees it and a "policy" as underwriting sees it hold different things and follow different rules, they are two primitives, even when they share an identity. Give each its own name, and say in each description how it relates to the other. If many words split this way, the idea may be more than one project. Say so to the owner.
@@ -404,7 +404,7 @@ For the map:
 - One idea per bullet. Bold the few statements in each file the project would be a different project without, and no others.
 - Concrete examples in quotes beat abstractions: "is your favorite color still pink?", "wait, why?".
 - Use colons and commas for asides, not dashes.
-- Files are short: a description and four to ten invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
+- Files are short: a description and a few invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
 - No status, no dates, no rationale, no references to the conversation that wrote it. The map says what holds. A project keeps its reasons wherever it likes.
 
 ## Templates

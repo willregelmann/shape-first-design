@@ -73,7 +73,7 @@ def every_map_file_except_the_intent_has_invariants():
 
 @check
 def a_files_rules_stay_few():
-    """docs/primitives/PRIMITIVE.md: a primitive's rules stay few (the shared rules: four to ten per file)."""
+    """docs/primitives/PRIMITIVE.md: a primitive's rules stay few (past ten is where an abstraction is missing)."""
     return [f"{p.relative_to(ROOT)} has {len(invariants(p))} invariants"
             for p in layer_files() if len(invariants(p)) > 10]
 

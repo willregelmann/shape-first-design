@@ -109,5 +109,5 @@ For the map:
 - One idea per bullet. Bold the few statements in each file the project would be a different project without, and no others.
 - Concrete examples in quotes beat abstractions: "is your favorite color still pink?", "wait, why?".
 - Use colons and commas for asides, not dashes.
-- Files are short: a description and four to ten invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
+- Files are short: a description and a few invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
 - No status, no dates, no rationale, no references to the conversation that wrote it. The map says what holds. A project keeps its reasons wherever it likes.
