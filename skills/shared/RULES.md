@@ -1,6 +1,6 @@
 # Shape-First Design: Shared Rules
 
-Both skills, `map-project` and `develop-project`, follow these rules. This file is their one source: a skill links here instead of restating a rule, so the two can't drift apart.
+Both skills, `map-project` and `develop-project`, follow these rules.
 
 ## Words
 
@@ -26,7 +26,7 @@ The method exists to design elegant systems. **A system is elegant when you'd be
 
 Three marks, each one a draft or a build can visibly fail:
 
-1. **The seams tell a story.** Told in order, the primitives and their seams are the project's story in a few sentences: "a household shares chores; each chore comes round on a schedule and falls to whoever's turn it is; finishing one passes the turn on." Someone who has heard it can guess the rest. A story that needs an "except", a primitive that only fits in as an aside, or two primitives with nothing to say to each other, means a seam is in the wrong place.
+1. **The seams tell a story.** Told in order, the primitives and their seams are the project's story in a few sentences: "a mind holds memories; each memory rests on its evidence, and how much it's believed is read off that evidence; recalling a memory never changes it, and a newer one supersedes it when it turns out wrong." Someone who has heard it can guess the rest. A story that needs an "except", a primitive that only fits in as an aside, or two primitives with nothing to say to each other, means a seam is in the wrong place.
 2. **Capabilities multiply.** Strong capabilities work on what the others produce, so each one added makes the others worth more, and features come out of how they combine. When anything recalled can be consolidated and anything consolidated can be recalled, neither needs a special case for the other. A capability that serves one feature and feeds nothing only adds. Before adding one, look for the feature in a combination of the ones already there.
 3. **Idioms before inventions.** Reach first for what the stack already gives: the language's own types and patterns, the framework's way of doing the thing, a dependency already in use. A homemade version of something the stack has is a cost every reader pays. The map names no stack, so the build keeps this mark. The map's part is primitives a builder recognises, things that ordinary types, records and patterns can carry, never a private abstraction that every build has to invent machinery for.
 

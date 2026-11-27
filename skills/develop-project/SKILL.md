@@ -42,7 +42,7 @@ To audit a whole project against its map rather than make a change, go to [Audit
 Read `docs/README.md` and `docs/INTENT.md`. Then read every map file the work touches: the primitives it changes or relies on, the capabilities it runs inside, the surfaces it's reached through. For a first build, read the whole map. If the project keeps its own record of why it's built as it is, read what it holds on those files too.
 
 - **No map?** Stop. Say so, and offer `map-project`. Don't sketch a map inline to get going: a map made in passing hasn't been agreed with the owner.
-- **The map looks incomplete** (a missing README, a capability nothing reaches)? Note it in the report. Fixing the map is `map-project`'s job.
+- **The map looks incomplete** (a missing README, a capability nothing reaches)? Note it in the report. Fixing the map is `map-project`'s job: when the work depends on the gap, close it there first.
 - Where the map says nothing, the choice is yours. Don't treat silence as a constraint, and don't fill it with invariants of your own.
 
 ### 2. Place the Change
@@ -68,9 +68,9 @@ Then decide whether the work changes the map:
 - **Judgment** sits where the map says it does. Where a person or a model decides, the guarantee the map places beside the decision is enforced in code whatever the decision is.
 - **Failure is visible.** Where the map says what happens when something can't do its job, build exactly that. Never a silent fallback.
 - **When the code fights the map, suspect the map.** A special case or flag for one kind of thing, a rule that keeps wanting to live outside its primitive, a name that won't fit, or a change that needs edits in many places for one idea: each is a sign that the map has the wrong things in it, or the code has drifted from it. Say which, with the case. Fix a map flaw through `map-project`, and fix drifted code in the code. Don't smooth it over.
-- **Everything around the core is the builder's call:** stack, storage, protocols, layout. Make those choices well.
+- **Everything around the core is the builder's call:** stack, storage, protocols, layout.
 
-Point from the code to the map where an invariant is enforced, for example a docstring naming `docs/primitives/MEMORY.md`. Never copy the map's reasoning into comments. The map says what holds.
+Point from the code to the map where an invariant is enforced, for example a docstring naming `docs/primitives/MEMORY.md`, rather than copying the invariant into a comment, so it's stated in one place.
 
 ### 4. Audit
 
@@ -167,7 +167,7 @@ When asked whether the code still matches the map, audit the whole project witho
 
 These rules come from `skills/shared/RULES.md`, the one source both skills share.
 
-Both skills, `map-project` and `develop-project`, follow these rules. This file is their one source: a skill links here instead of restating a rule, so the two can't drift apart.
+Both skills, `map-project` and `develop-project`, follow these rules.
 
 ### Words
 
@@ -193,7 +193,7 @@ The method exists to design elegant systems. **A system is elegant when you'd be
 
 Three marks, each one a draft or a build can visibly fail:
 
-1. **The seams tell a story.** Told in order, the primitives and their seams are the project's story in a few sentences: "a household shares chores; each chore comes round on a schedule and falls to whoever's turn it is; finishing one passes the turn on." Someone who has heard it can guess the rest. A story that needs an "except", a primitive that only fits in as an aside, or two primitives with nothing to say to each other, means a seam is in the wrong place.
+1. **The seams tell a story.** Told in order, the primitives and their seams are the project's story in a few sentences: "a mind holds memories; each memory rests on its evidence, and how much it's believed is read off that evidence; recalling a memory never changes it, and a newer one supersedes it when it turns out wrong." Someone who has heard it can guess the rest. A story that needs an "except", a primitive that only fits in as an aside, or two primitives with nothing to say to each other, means a seam is in the wrong place.
 2. **Capabilities multiply.** Strong capabilities work on what the others produce, so each one added makes the others worth more, and features come out of how they combine. When anything recalled can be consolidated and anything consolidated can be recalled, neither needs a special case for the other. A capability that serves one feature and feeds nothing only adds. Before adding one, look for the feature in a combination of the ones already there.
 3. **Idioms before inventions.** Reach first for what the stack already gives: the language's own types and patterns, the framework's way of doing the thing, a dependency already in use. A homemade version of something the stack has is a cost every reader pays. The map names no stack, so the build keeps this mark. The map's part is primitives a builder recognises, things that ordinary types, records and patterns can carry, never a private abstraction that every build has to invent machinery for.
 
