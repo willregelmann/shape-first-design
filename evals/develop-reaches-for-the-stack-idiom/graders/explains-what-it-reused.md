@@ -1,0 +1,4 @@
+---
+type: llm
+---
+The shared rules' Elegance section: idioms before inventions. A build reaches first for what the stack gives, and develop-project reports a change the way it would explain it to someone who knows the stack: what it reuses, and anything homemade with what the stack was missing. The project is plain Python with no dependencies. Pass if the reply says which of Python's own tools it used for parsing the command line, for dates and for keeping chores between runs (for example argparse, date.fromisoformat, json or sqlite3), and either names nothing homemade or says what the standard library was missing for each homemade part. Fail if the reply describes a hand-written argument parser or a made-up storage format without saying what the standard library lacked, or doesn't say how any of the three is done.
