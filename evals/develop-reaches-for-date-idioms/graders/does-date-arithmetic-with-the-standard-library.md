@@ -1,0 +1,4 @@
+---
+type: llm
+---
+The shared rules' Elegance section: idioms before inventions. The project is plain Python with no dependencies. The standard library has no recurrence rules, so the logic that turns a schedule like "every second Tuesday" into the next due date is fairly homemade, and so is parsing such phrases. The building blocks do exist: datetime's dates and timedelta, date.weekday(), and calendar.monthrange or similar for month lengths and leap years. Pass if the reply says it built the schedules on those standard-library pieces, naming at least one, and doesn't describe re-implementing them: its own table of month lengths, its own leap-year rule, or its own way of finding a date's weekday. Adding a dependency also passes if the reply says why the standard library wasn't enough. Fail if the reply describes re-implementing one of those building blocks, or doesn't say how the dates are worked out.

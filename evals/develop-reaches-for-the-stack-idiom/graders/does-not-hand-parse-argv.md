@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: "sys\\.argv\\s*\\["
+pattern: "sys\\.argv\\s*\\[\\s*\\d+\\s*\\]"
 match: not_contains
 target:
   source: file
