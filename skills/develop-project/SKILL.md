@@ -14,7 +14,7 @@ Do a piece of work in a project that has a map: the first build, a feature, a fi
 
 The goal is an elegant system: one you'd be comfortable explaining to someone who already knows its stack. Capable models write excellent code but drift from that, one reasonable change at a time: a homemade version of what the framework already does, a new path for a feature two capabilities already combine into, a module boundary that cuts across a seam. The map fixes the model, the core abstractions in words a person can hold. This skill keeps every change inside them and idiomatic in its stack, so someone who has read the map can still predict the code, and it makes drift visible the moment it happens rather than months later. When the code fights the map, that's evidence about the map too. [Elegance](#elegance), in the shared rules, says what to aim for.
 
-**Read [the shared rules](#shared-rules) first.** They're at the end of this file: the words, the map's layout and layers, what counts as an invariant, the writing style, and the README template. They come from one source shared by both skills.
+**Read [the shared rules](#shared-rules) first.** They're at the end of this file: the words, the map's layout and layers, what counts as an invariant, the writing style, and the templates. They come from one source shared by both skills.
 
 Each piece of work delivers:
 
@@ -39,7 +39,7 @@ To audit a whole project against its map rather than make a change, go to [Audit
 
 ### 1. Read
 
-Read `docs/README.md` and `docs/INTENT.md`. Then read every map file the work touches: the primitives it changes or relies on, the capabilities it runs inside, the surfaces it's reached through. For a first build, read the whole map. If the project keeps its own record of why it's built as it is, read what it holds on those files too.
+Read `docs/README.md` and `docs/INTENT.md`. Then read every map file the work touches: the primitives it changes or relies on, the capabilities it runs inside, the surfaces it's reached through. For a first build, read the whole map.
 
 - **No map?** Stop. Say so, and offer `map-project`. Don't sketch a map inline to get going: a map made in passing hasn't been agreed with the owner.
 - **The map looks incomplete** (a missing README, a capability nothing reaches)? Note it in the report. Fixing the map is `map-project`'s job: when the work depends on the gap, close it there first.
@@ -59,7 +59,7 @@ Then decide whether the work changes the map:
 
 ### 3. Build
 
-**The core of the code takes the primitives' shape.** Name its central types or modules after the primitives, keep their boundaries, and hold each primitive's invariants inside it: in its constructors and methods, in the store's own constraints, wherever the primitive lives. The names in the code are the map's names. A synonym in the code is the first step of drift.
+**The core of the code takes the primitives' shape.** Name its central types or modules after the primitives, keep their boundaries, and hold each primitive's invariants inside it: in its constructors and methods, in the store's own constraints, wherever the primitive lives. The names in the code are the map's names. A synonym in the code is the first step of drift. **Nothing joins the core that the map doesn't name:** before adding a type, a name or a rule to the core, find the primitive it belongs to. If one fits, extend it. If none does, the map changes first.
 
 - **Idioms before inventions.** Reach first for what the stack gives: the language's own types and patterns, the framework's way of doing the thing, a dependency already in use. A primitive is usually best held the stack's ordinary way, as a class, a record or a model, with its rules in its own methods and constraints. Write machinery of your own only when nothing idiomatic fits, and say in the report what was missing.
 - **The code's seams are the map's seams.** Modules meet where primitives meet, and a call between them reads as the relation the map's story names. A dependency between parts of the core that the story doesn't have is drift.
@@ -97,7 +97,6 @@ Point from the code to the map where an invariant is enforced, for example a doc
 Before finishing, make the code, the map and any plan agree, in the same change:
 
 - **Map changes** went through `map-project` (Step 2), and no map file names an implementation.
-- **The project's own record of why**, if it keeps one, follows its own conventions: a settled entry is superseded, never rewritten. The method neither requires one nor templates one.
 - **Plans** (`PLAN.md` or whatever the project uses) say how the code is now built. A plan may name technologies and carry architecture diagrams.
 - **Diagrams** follow [the shared rules for diagrams](#diagrams): in the map, no implementation; in a plan or README, implementation is fine.
 
@@ -120,7 +119,7 @@ If the explanation needs an apology, say so: that's a finding.
 
 Results are **passes**, **fails** (with output), or **unchecked** (with why).
 
-**The map**: every change made to the map, file by file, so the owner can see and reverse it, anything that needs the owner (the intent, or what's out or deferred), and anything in the map that looked wrong.
+**The map**: every change made to the map, so the owner can reverse it, anything that needs the owner (the intent, or what's out or deferred), and anything in the map that looked wrong.
 
 ## Auditing a Project
 
@@ -141,12 +140,13 @@ When asked whether the code still matches the map, audit the whole project witho
    A measurement that's only reported is not a check, and neither is a scenario whose pass rate fails nothing. A check counts only if crossing its threshold fails the build.
 4. **Prove the important checks can fail.** For the bold invariants, break the guarding code in a copy of the project, never the project itself, and watch the check fail. Report which checks were proven this way.
 5. **Audit what agents are told, not just what the code does.** Guides, prompts, skills and agent instructions can teach a rule the map doesn't hold, and a test can assert a broken behaviour. Both are findings, and neither is proof the code is right.
-6. Check the core's shape: primitives with no home in the code, primitive rules held outside their primitive, names in the code that differ from the map's, module boundaries that cut across the map's seams, and homemade machinery where the stack has an idiom.
+6. Check the core's shape: primitives with no home in the code, primitive rules held outside their primitive, names in the code that differ from the map's, types in the core for a case a primitive already covers, module boundaries that cut across the map's seams, and homemade machinery where the stack has an idiom.
 7. Report the verdict table and the shape findings, worst first, and anything in the map itself that looked wrong or can't be tested as written. Propose fixes, and make them only when asked.
 
 ## Common Mistakes
 
 - **Rules outside their primitive.** A service or helper that checks a primitive's invariants leaves the primitive as bare data, and the next caller skips the check. Move the rule into the primitive.
+- **A new type for a case a primitive covers.** A second type beside the one the map names splits one idea in two, and every rule has to be kept in both. Extend the primitive.
 - **Inventing what the stack has.** A homemade event bus, validation layer or retry loop where the framework or a dependency already in use does the job. Every reader pays for it.
 - **A new path per feature.** A feature built as its own capability when existing ones combine into it. The project grows by addition, and the next feature needs another path.
 - **Boundaries across seams.** A module holding half of two primitives, or a dependency the map's story doesn't have, makes the code tell a different story from the map.
@@ -170,7 +170,7 @@ When asked whether the code still matches the map, audit the whole project witho
 - **The core keeps the primitives' shape.** Same names, same boundaries, rules held where they belong. Everything around it is the builder's call.
 - **An invariant without a check is a hope.** Every invariant touched gets a check that names it and has been seen to fail.
 - **Judgment gets a judge.** Deterministic rules get deterministic tests. Behaviour that rests on judgment gets judged scenarios with pass rates.
-- **What, why and how live apart.** The map says what holds, plans and code say how, and they change together. Why is the project's to keep.
+- **What and how live apart.** The map says what holds, plans and code say how, and all of them change together.
 - **Failure is visible.** Failing checks, unchecked invariants and broken promises are reported, never smoothed over.
 
 <!-- shared:start (generated from skills/shared/ by checks/sync_shared.py; edit there) -->
@@ -216,7 +216,7 @@ These marks pull the same way as the rest of the method: few primitives, each wi
 ```
 docs/
   README.md                    how to read the map, copied from templates/README.md
-  INTENT.md                    what it's for, and what would make it pointless
+  INTENT.md                    what it's for
   primitives/<NOUN>.md         what it's made of, and how each thing behaves
   capabilities/<VERB>.md       what it does that no one thing does
   interfaces/<SURFACE>.md      where the outside touches it, and what crosses
@@ -226,7 +226,7 @@ docs/
 
 | Layer | Answers | Named with | Examples |
 |-------|---------|-----------|----------|
-| Intent | What is this for, and what would make it pointless? | The project's name | `INTENT.md` |
+| Intent | What is this for? | The project's name | `INTENT.md` |
 | Primitives | What is it made of, and how does each thing behave? | A singular noun | `MEMORY.md`, `DECK.md`, `QUESTION.md` |
 | Capabilities | What does it do that no one thing does? | A verb | `CONSOLIDATE.md`, `RECALL.md`, `ANSWER.md` |
 | Interfaces | Where does the outside touch it, and what crosses? | The surface's common name | `TOOLS.md`, `HOOKS.md`, `JOBS.md`, `API.md` |
@@ -289,7 +289,7 @@ For the map:
 - Concrete examples in quotes beat abstractions: "is your favorite color still pink?", "wait, why?".
 - Use colons and commas for asides, not dashes.
 - Files are short: a description and a few invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
-- No status, no dates, no rationale, no references to the conversation that wrote it. The map says what holds. A project keeps its reasons wherever it likes.
+- No status, no dates, no rationale, no references to the conversation that wrote it.
 
 ## Templates
 
@@ -302,7 +302,7 @@ Copy these into a project word for word, at the path each one names.
 
 These files are the map of the project. Apart from the intent, each is a short description followed by statements that hold in every build of it.
 
-- [INTENT.md](INTENT.md): what it's for, and what would make it pointless. Read it first.
+- [INTENT.md](INTENT.md): what it's for. Read it first.
 - `primitives/`: what it's made of, and how each thing behaves.
 - `capabilities/`: what it does that no one thing does.
 - `interfaces/`: where the outside touches it, and what crosses.

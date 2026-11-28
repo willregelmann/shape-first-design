@@ -2,7 +2,7 @@
 
 These files are the map of the project. Apart from the intent, each is a short description followed by statements that hold in every build of it.
 
-- [INTENT.md](INTENT.md): what it's for, and what would make it pointless. Read it first.
+- [INTENT.md](INTENT.md): what it's for. Read it first.
 - `primitives/`: what it's made of, and how each thing behaves.
 - `capabilities/`: what it does that no one thing does.
 - `interfaces/`: where the outside touches it, and what crosses.

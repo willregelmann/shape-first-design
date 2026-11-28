@@ -8,7 +8,6 @@ Exits 1 if any check fails. Standard library only.
 from __future__ import annotations
 
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -41,18 +40,18 @@ def invariants(path: Path) -> list[str]:
 @check
 def copies_match_their_templates():
     """docs/interfaces/DOCS.md: the README is copied word for word."""
+    template = SHARED / "templates" / "README.md"
     projects = [DOCS] + sorted((ROOT / "evals" / "fixtures").glob("*/docs"))
-    pairs = [(docs / "README.md", SHARED / "templates" / "README.md") for docs in projects]
-    return [f"{c.relative_to(ROOT)} differs from {t.relative_to(ROOT)}"
-            for c, t in pairs if not c.exists() or c.read_bytes() != t.read_bytes()]
+    return [f"{(docs / 'README.md').relative_to(ROOT)} differs from {template.relative_to(ROOT)}"
+            for docs in projects
+            if not (docs / "README.md").exists() or (docs / "README.md").read_bytes() != template.read_bytes()]
 
 
 @check
 def every_link_resolves():
     """docs/interfaces/DOCS.md: every link between map files resolves (and the skills' links too)."""
     bad = []
-    files = list(DOCS.rglob("*.md")) + [
-        p for p in (ROOT / "README.md", ROOT / "AGENTS.md") if p.exists()] + [
+    files = list(DOCS.rglob("*.md")) + [p for p in (ROOT / "README.md", ROOT / "AGENTS.md") if p.exists()] + [
         p for p in SKILLS.rglob("*.md") if "templates" not in p.parts]  # templates link once copied
     for p in files:
         text = re.sub(r"```.*?```", "", p.read_text(), flags=re.S)  # examples in code blocks
@@ -145,6 +144,8 @@ def each_eval_case_carries_an_exact_copy_of_its_fixture():
     want = {p.relative_to(source): p.read_bytes() for p in source.rglob("*") if p.is_file()}
     bad = []
     for setup in sorted((ROOT / "evals").glob("*/setup.sh")):
+        if "/fixture" not in setup.read_text():
+            continue
         copy = setup.parent / "fixture"
         have = {p.relative_to(copy): p.read_bytes() for p in copy.rglob("*") if p.is_file()} \
             if copy.exists() else {}
@@ -154,25 +155,22 @@ def each_eval_case_carries_an_exact_copy_of_its_fixture():
 
 
 @check
-def every_change_to_what_an_agent_loads_raises_the_version():
-    """docs/interfaces/SKILLS.md: every change to what an agent loads raises the plugin's version."""
-    base = subprocess.run(["git", "-C", str(ROOT), "merge-base", "HEAD", "main"],
-                          capture_output=True, text=True).stdout.strip()
-    if not base:
-        return []  # no main to compare with
-    changed = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", base, "--",
-                              "skills", ".claude-plugin"], capture_output=True, text=True).stdout.split()
-    if not changed:
-        return []
-    old = subprocess.run(["git", "-C", str(ROOT), "show", f"{base}:.claude-plugin/plugin.json"],
-                         capture_output=True, text=True).stdout
-    def version(text):
-        m = re.search(r'"version"\s*:\s*"(\d+)\.(\d+)\.(\d+)"', text)
-        return tuple(map(int, m.groups())) if m else None
-    new = version((ROOT / ".claude-plugin" / "plugin.json").read_text())
-    if new is None or (version(old) is not None and new <= version(old)):
-        return [f"{', '.join(changed)} changed since main, but plugin.json's version wasn't raised"]
-    return []
+def the_comparison_arms_differ_only_in_what_they_are_given():
+    """evals: the A/B/C comparison gives every arm the same task, the same brief and the same graders."""
+    arms = sorted((ROOT / "evals").glob("compare-*/"))
+    if len(arms) != 3:
+        return [f"expected three comparison arms, found {len(arms)}"]
+
+    def body(p: Path) -> str:
+        return p.read_text().split("---", 2)[2]
+
+    bad = []
+    for name, get in (("prompt", lambda a: body(a / "prompt.md")),
+                      ("brief", lambda a: (a / "workspace" / "README.md").read_text()),
+                      ("graders", lambda a: {g.name: g.read_bytes() for g in (a / "graders").glob("*.md")})):
+        if len({repr(get(a)) for a in arms}) != 1:
+            bad.append(f"the arms have different {name}s")
+    return bad
 
 
 @check

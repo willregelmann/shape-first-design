@@ -37,7 +37,7 @@ These marks pull the same way as the rest of the method: few primitives, each wi
 ```
 docs/
   README.md                    how to read the map, copied from templates/README.md
-  INTENT.md                    what it's for, and what would make it pointless
+  INTENT.md                    what it's for
   primitives/<NOUN>.md         what it's made of, and how each thing behaves
   capabilities/<VERB>.md       what it does that no one thing does
   interfaces/<SURFACE>.md      where the outside touches it, and what crosses
@@ -47,7 +47,7 @@ docs/
 
 | Layer | Answers | Named with | Examples |
 |-------|---------|-----------|----------|
-| Intent | What is this for, and what would make it pointless? | The project's name | `INTENT.md` |
+| Intent | What is this for? | The project's name | `INTENT.md` |
 | Primitives | What is it made of, and how does each thing behave? | A singular noun | `MEMORY.md`, `DECK.md`, `QUESTION.md` |
 | Capabilities | What does it do that no one thing does? | A verb | `CONSOLIDATE.md`, `RECALL.md`, `ANSWER.md` |
 | Interfaces | Where does the outside touch it, and what crosses? | The surface's common name | `TOOLS.md`, `HOOKS.md`, `JOBS.md`, `API.md` |
@@ -110,4 +110,4 @@ For the map:
 - Concrete examples in quotes beat abstractions: "is your favorite color still pink?", "wait, why?".
 - Use colons and commas for asides, not dashes.
 - Files are short: a description and a few invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
-- No status, no dates, no rationale, no references to the conversation that wrote it. The map says what holds. A project keeps its reasons wherever it likes.
+- No status, no dates, no rationale, no references to the conversation that wrote it.

@@ -1,6 +1,6 @@
 ---
 name: map-project
-description: Maps a project's shape with its owner, by interviewing them and writing the map under docs/ (INTENT.md, then primitives, capabilities and interfaces, each a short file of statements that must always hold) — use when someone says "let's start a new project", "I want to build X", "map this out", "map this project", or "write the invariants", for a project that doesn't exist yet or one that already has code but no map, or when someone wants to add or change a primitive, capability or interface in an existing map. Stops at the map and does not plan or implement.
+description: Maps a project's shape with its owner, by interviewing them and writing the map under docs/ (INTENT.md, then capabilities, primitives and interfaces, each a short file of statements that must always hold) — use when someone says "let's start a new project", "I want to build X", "map this out", "map this project", or "write the invariants", for a project that doesn't exist yet or one that already has code but no map, or when someone wants to add or change a primitive, capability or interface in an existing map. Stops at the map and does not plan or implement.
 tags:
   - design
   - primitives
@@ -17,7 +17,7 @@ The map must be **enough, on its own, for a capable agent to build a working pro
 
 It's the north star for every agent that touches the project, for the project's whole life, not for one feature. This skill stops at the map. Choosing a stack, writing a plan and writing code belong to `develop-project`, and none of them happen here.
 
-**Read [the shared rules](#shared-rules) first.** They're at the end of this file: the words, the map's layout and layers, what counts as an invariant, the writing style, and the README template. They come from one source shared by both skills.
+**Read [the shared rules](#shared-rules) first.** They're at the end of this file: the words, the map's layout and layers, what counts as an invariant, the writing style, and the templates. They come from one source shared by both skills.
 
 ## Quick Reference
 
@@ -25,20 +25,20 @@ It's the north star for every agent that touches the project, for the project's 
 |------|-----|--------|
 | 1 | Listen, and check the ground: new, existing code, or an existing map | A shared picture of the project |
 | 2 | Intent | `docs/INTENT.md`, `docs/README.md` copied from the template, and a pointer to the map in `AGENTS.md` |
-| 3 | Primitives | `docs/primitives/<NOUN>.md` |
-| 4 | Capabilities | `docs/capabilities/<VERB>.md` |
+| 3 | Capabilities, from the owner's list | `docs/capabilities/<VERB>.md`, as drafts |
+| 4 | Primitives, proposed from them | `docs/primitives/<NOUN>.md`, and the capability drafts revised |
 | 5 | Interfaces | `docs/interfaces/<SURFACE>.md` |
 | 6 | Walk the map | Gaps closed, behaviour with its primitive, links resolve, nothing built in |
 | 7 | Hand off | A short summary, then stop |
 
-Work one layer at a time, in this order. Each layer uses the words the one before it defined. Get the owner's agreement on a layer before writing its files, and before starting the next.
+Work one layer at a time, in this order. It starts at what the owner already has in mind, the pitch and what the project must do, and goes towards what only careful design shows. The deeper the layer, the more of it you propose and the less the owner has to compose. Each layer uses the words the one before it settled. Get the owner's agreement on a layer before starting the next, and on a proposed layer before writing its files. The owner's own list of capabilities needs no agreement before its drafts are written.
 
 ## Interviewing
 
 The owner has the idea. You do the drafting. Interview where guidance is needed, and nowhere else.
 
 - **Propose, don't quiz.** Put a concrete candidate in front of the owner and let them correct it. They should be able to confirm rather than compose.
-- **Ask what only the owner knows:** who it's for, what would make it pointless, what it must work with, what's deliberately out or deferred, and which of two reasonable shapes they want.
+- **Ask what only the owner knows:** who it's for, what it must work with, what's deliberately out or deferred, and which of two reasonable shapes they want.
 - **Ask when two capable builders would choose differently and the owner would mind.** If they wouldn't mind, it's implementation. Leave it open and don't ask.
 - **Every question carries your best answer as the default.** Use a structured-question tool when one is available, and a short numbered list when not.
 - **Batch questions per layer.** One round is the aim.
@@ -66,10 +66,8 @@ Don't research stacks, libraries or architectures. Research into the problem its
 Draft `docs/INTENT.md` from what the owner said, and ask only for what's missing. **Your first reply shows the whole draft pitch, with the questions after it**: fill every gap with a default in the draft rather than asking before drafting. It's an elevator pitch: prose with no sections, no lists and no mechanism. It says, in whatever order and words read best:
 
 - **What the project is**, in a few words, and the one thing that sets it apart.
-- **Its focus, in one sentence:** the question it keeps answering ("what should I have in mind right now?", "did that land?") or the promise it keeps ("nobody has to remember whose turn it is"). Use whichever the project falls into naturally. If no single sentence fits, the idea isn't sharp yet. Keep talking.
 - **Why the obvious version is only half the job**, with concrete cases in everyday words.
 - **How it answers those cases**, and the one idea it's built on. Behaviour in broad strokes, never mechanism.
-- **The failure sentence:** an outcome someone could observe that would make it pointless, such as "if a lecture would have gone exactly the same with nobody listening". It's the most useful line in the map, so ask for it directly if the owner hasn't given it.
 
 One shape that often works, not a form to fill in:
 
@@ -78,13 +76,9 @@ One shape that often works, not a form to fill in:
 
 <What it is>: <what sets it apart>.
 
-<When it matters>, <Name> answers one question: **<the question>**
-
 <Why the obvious version is only half the job.>
 
 <How it answers that, and the idea it's built on.>
-
-If <what would make it pointless>, <Name> has failed at the one thing it exists to do.
 ```
 
 - If the project has no name, propose one.
@@ -93,7 +87,7 @@ If <what would make it pointless>, <Name> has failed at the one thing it exists 
 
 Show the draft and get agreement before going on.
 
-When you write `INTENT.md`, also copy [the README template](#docsreadmemd) to `docs/README.md` word for word. It tells an agent that has never seen this skill what the map is and how to read it. It's the same in every project, so it's never drafted, discussed or edited per project.
+When you write `INTENT.md`, also copy [the README template](#docsreadmemd) to `docs/README.md`, word for word. The README tells an agent that has never seen this skill what the map is and how to read it. It is the same in every project, so it is never drafted, discussed or edited per project.
 
 In the same step, point the project's agent instructions at the map, so the pointer is in place however the session ends. Add these lines to `AGENTS.md`, or to `CLAUDE.md` if that's the file the project already uses, creating `AGENTS.md` if neither exists:
 
@@ -103,22 +97,50 @@ In the same step, point the project's agent instructions at the map, so the poin
 This project has a map in `docs/`: what it's for, what it's made of and what must always hold. Read `docs/README.md` before changing code, and work with the `develop-project` skill.
 ```
 
-### 3. Primitives
+### 3. Capabilities
+
+A capability is something the project does that the owner can name with a verb. This is the layer the owner most likely already has in mind, so it's their list. Ask for the core capabilities in their words, and draft a file for each. Don't propose capabilities of your own, except to point out a gap you can name with a specific case.
+
+These are drafts. The primitives don't exist yet, so each file says what happens in everyday words and links nothing. Step 4 revises them once it knows what the project is made of.
+
+```markdown
+# <Verb>
+
+<What it does, in everyday terms.>
+
+<Where judgment sits and what is fixed: "Deciding X takes judgment, so <who> makes
+that call. That Y happens is fixed.">
+
+## Invariants
+
+- ...
+```
+
+- **Say where judgment lives.** When a person or a model decides something, name who decides, and then state what is guaranteed whatever they decide. This is what lets a build leave room for judgment without leaving room for silence.
+- Look for: what it never does, what stays true if it runs twice, what happens when it fails, what it leaves untouched, when it runs and when it mustn't.
+- **A capability can be deferred.** Write `**Deferred.**` under its description and record only the guardrails that are already settled.
+- Don't worry yet whether a capability is really one primitive's own job. Step 4 settles that.
+
+### 4. Primitives
 
 A primitive is a thing the project is made of, and that would exist in any implementation of it. You'd need the word to explain the project to someone. It's also where behaviour lives: how one comes to exist, how it changes, how it ends and what it never does all belong in its file, not in a capability.
 
-This is the layer that decides whether the structure will be beautiful. Spend the most effort here.
+This is the layer that decides whether the structure will be beautiful. Spend the most effort here, and propose it yourself: the owner has described what the project does, and the things it's made of are what those descriptions keep naming.
 
-Propose the list before writing files: each name, one line on what it is, and why it's its own thing. Also list what you considered and folded in.
+Propose the list before writing files: each name, one line on what it is, and why it's its own thing. Also list what you considered and folded in, and which capability drafts it changes (see "Fold behaviour in" below).
 
+- **Read the capabilities for the things.** The nouns that keep turning up across them are the candidates. When the same record, condition or relationship appears in several capabilities, a primitive is often missing. Name it and give it a file.
 - **Collapse hard.** For every pair, ask if they're different kinds of thing, or the same kind in different circumstances. If what separates them is how they came to be or how they're connected, they're one primitive, and its description says so. An observation, a belief and a concept are all memories. A prepared slide and one sketched ten seconds ago are both slides.
 - **Don't collapse one word with two meanings.** Before merging, check the opposite case: the same word meaning different things in different parts of the project. If a "policy" as billing sees it and a "policy" as underwriting sees it hold different things and follow different rules, they are two primitives, even when they share an identity. Give each its own name, and say in each description how it relates to the other. If many words split this way, the idea may be more than one project. Say so to the owner.
 - **Find the idea the rest follows from.** Look for the one statement about a primitive that many of its rules follow from. "How much a memory is believed is never stored: it's read off its evidence" explains why belief fades, why it can always be explained, why recalling a memory never changes it, and why recalibrating never rewrites the record. A primitive with an idea like that needs few invariants. One that needs a long list of unrelated rules is probably the wrong abstraction, so look again before adding more.
 - **Tell the story.** Put the project's story in front of the owner with the list: a few sentences using only the primitives' names and their seams, what each one is to the ones it meets. It's the fastest way for them to see whether the shape is right. If it needs an "except", or a primitive only fits in as an aside, move the seam before writing any file. Don't annotate it.
 - **Prefer the thing a builder recognises.** When a primitive could be cut as something familiar, such as an account, a booking or a version, or as something only this project has, the familiar one is usually right. A private abstraction makes every build invent machinery for it.
-- **Name the concept that keeps turning up.** When the same record, condition or relationship appears in several files, a primitive is often missing. Name it and give it a file.
 - **A thing, not a view of one.** What a thing looks like in one moment or to one reader, such as a memory as it comes to mind or a deck as it appears on screen, is a view of a primitive, not a primitive. Its rules belong to the capability or interface that produces the view.
 - **Not primitives:** a field of something else, a storage structure, a screen, or anyone who uses the project. A person is never a primitive. What the project keeps about them can be: the user isn't a primitive, but their mind is.
+- **Fold behaviour in.** Check each capability draft against the primitives. Invariants that are all about one primitive, how it begins, changes or ends, belong in that primitive's file. When nothing is left, the capability isn't one: recording a memory, revising belief in it and forgetting it all turned out to be Memory, while consolidating many memories in the background didn't. The owner listed the capabilities, so show them each one that moves or goes, in the same round as the list.
+- **Look for the multiplier.** For each capability that remains, say what it works on that another capability produces, and what it produces that another works on. Show the owner what the combinations do that no one capability does. A capability that feeds nothing and is fed by nothing serves one feature: check whether it's a general capability under a specific name, or part of a primitive. Two capabilities doing the same work on different things are usually one.
+
+Once the owner agrees, write the primitive files. Then revise the capability drafts: move the folded invariants, delete the empty capabilities, and link each remaining capability to the primitives it spans.
 
 Each file:
 
@@ -143,29 +165,6 @@ A lifecycle or a relationship diagram can sit above the invariants when it saves
 
 Look for: what it belongs to, how one comes to exist, how it changes and how it ends, what about it never changes, what is only ever added, what is kept and what deleting means, what it never claims, and what it does when it can't do its job.
 
-### 4. Capabilities
-
-A capability is a process the project carries out across several primitives, which isn't the natural job of any one of them. It's named with a verb. Most behaviour already lives in the primitives, so expect few capabilities. Propose the list the same way: name, one line, why it isn't a primitive's own job.
-
-```markdown
-# <Verb>
-
-<What it does, across which [primitives](../primitives/NOUN.md).>
-
-<Where judgment sits and what is fixed: "Deciding X takes judgment, so <who> makes
-that call. That Y happens is fixed.">
-
-## Invariants
-
-- ...
-```
-
-- **Fold before you add.** Check each candidate's invariants. If they're all about one primitive, how it begins, changes or ends, they belong in that primitive's file and the candidate isn't a capability. Recording a memory, revising belief in it and forgetting it all turned out to be Memory. Consolidating many memories in the background didn't.
-- **Look for the multiplier.** For each candidate, say what it works on that another capability produces, and what it produces that another works on. Show the owner what the combinations do that no one capability does. A capability that feeds nothing and is fed by nothing serves one feature: check whether it's a general capability under a specific name, or part of a primitive. Two capabilities doing the same work on different things are usually one.
-- **Say where judgment lives.** When a person or a model decides something, name who decides, and then state what is guaranteed whatever they decide. This is what lets a build leave room for judgment without leaving room for silence.
-- Look for: what it never does, what stays true if it runs twice, what happens when it fails, what it leaves untouched, when it runs and when it mustn't.
-- **A capability can be deferred.** Write `**Deferred.**` under its description and record only the guardrails that are already settled.
-
 ### 5. Interfaces
 
 An interface is a surface where the outside touches the project: the tools an agent calls, the hooks a host fires, the jobs that run when nobody is there, the API another system calls, the screens a person sees. Name each one with the word a builder would already use for that surface, and say in the file who or what is on the other side.
@@ -174,7 +173,7 @@ Propose the list, then check it against the capabilities: **something must start
 
 - **Name the surface, not the actor.** "Tools", not "Agent". "Hooks", not "Host". One actor can use several surfaces, and one surface can serve several actors.
 - **An actor with no surface of their own gets no file.** When someone only reaches the project through another actor, such as a user who only ever talks to an agent, their rules land where they belong: in primitives, in capabilities, and on the surface that serves them, as what it must always let them do.
-- **What the project calls out to isn't an interface.** A model it asks for judgment, or a service it relies on, is something it depends on, not a surface the outside touches. Its rules go where its answers are used: what it may decide, in the primitive or capability that asks, and what's kept about its answers, wherever that is.
+- **What the project calls out to isn't an interface.** A model it asks for judgment, or a service it relies on, is something it depends on, not a surface the outside touches. Its rules go where its answers are used: what it may decide, in the primitive or capability that asks, and what's recorded about its answers, wherever records are kept.
 - **One surface across many hosts is still one surface.** Tools served over MCP in one host and natively in another are still `TOOLS.md`. How each host provides it goes in a column of the table, and the file says that a behaviour differing by host is a bug.
 
 ```markdown
@@ -202,7 +201,7 @@ Propose the list, then check it against the capabilities: **something must start
 
 Read the whole map once, as a builder who has nothing else.
 
-- **Links.** When a file means another file's subject specifically, its first mention is a relative link, and every link resolves. An everyday use of the same word needs no link. Files written early can point forward now that the later ones exist.
+- **Links.** When a file means another file's subject specifically, its first mention is a relative link, and every link resolves. An everyday use of the same word needs no link. Capabilities were drafted before the primitives existed, so check that each now links the primitives it spans. Files written early can point forward now that the later ones exist.
 - **Behaviour sits with its primitive.** No capability's invariants are all about one primitive. If one's are, fold them in and delete the capability.
 - **Few rules per idea.** A file past ten invariants, or one whose invariants don't share an idea, is where an abstraction is missing or wrong. Look there before adding anything else.
 - **Primitives are used.** Each one is read or changed by at least one capability or surface. If not, it isn't a primitive or something is missing.
@@ -210,11 +209,10 @@ Read the whole map once, as a builder who has nothing else.
 - **The story holds.** Retell the project's story from the files alone. Every primitive is in it, every seam reads as one plain relation, and nothing needs an "except".
 - **Capabilities combine.** Each capability's results are something another capability or a surface works on, and what the intent promises comes from how they combine, not from one capability per promise.
 - **Explain it.** Explain the project, from the map alone, to someone who knows how such things are usually built. Anything you'd have to apologise for, define twice or invent a word for is a finding.
-- **The pitch matches the core.** Each promise in `INTENT.md` is held up by at least one invariant, and you can name the invariants that stop the failure sentence from coming true. What the primitives turned out to make distinctive is what `INTENT.md` leads with. If the most interesting things in the map aren't in the pitch, redraft the pitch with the owner.
+- **The pitch matches the core.** Each promise in `INTENT.md` is held up by at least one invariant. What the primitives turned out to make distinctive is what `INTENT.md` leads with. If the most interesting things in the map aren't in the pitch, redraft the pitch with the owner.
 - **Timing is said.** Each invariant that ties primitives together says whether it holds at every moment or catches up, and by when.
 - **Nothing collides.** No two invariants contradict. The same rule appearing in two files says the same thing.
 - **Nothing is built in.** Search for storage, libraries, algorithms, protocols and file layouts. Apply the swap test to each.
-- **No reasons in the map.** No map file explains itself with a "because". The map says what holds.
 - **The guess test.** Ask: "If this map were all I had, what would I have to guess that the owner would mind me guessing wrong?" Each answer is a missing invariant or a question for the owner.
 
 Fix what you can settle and ask about the rest in one round. While a project is first mapped, adding or removing a file changes a layer's list, so it goes to the owner with the questions.
@@ -240,14 +238,14 @@ A project with code but no map gets the same map a new project would, through th
 
 When the map exists, it is the project's, so a new feature changes the map in place. There is no per-feature file. Work in `develop-project` that changes what the project is comes here, and goes back once the map says the new thing.
 
-Once a project is mapped, changes don't wait for the owner. Make them, and list each one in the report, file by file, so the owner can see and reverse any of them. Only the intent, and what's deliberately out or deferred, still need the owner.
+Once a project is mapped, changes don't wait for the owner. Make them and list them in the report so the owner can reverse any of them. Only the intent, and what's deliberately out or deferred, still need the owner.
 
-1. Read the whole map first. If `docs/README.md` is missing, copy it from the template. If it differs from the template, show the owner the difference and ask before replacing it.
+1. Read the whole map first. If `docs/README.md` is missing, copy it. If it differs from its template, show the owner the difference and ask before replacing it.
 2. Say which layer the change lands in. Most features add or change a primitive. A change to `INTENT.md` means it's becoming a different project, so confirm that with the owner explicitly, and do the same for anything deliberately out or deferred.
-3. List the change as files added, edited and removed.
-4. Edit in place. Files say what is true now, with no history, dates or "previously". When a primitive is replaced, delete its file and fix every link to it. If the project keeps its own record of why, such as decision records, follow its conventions.
+3. List the change as files added, edited and removed, with the reason for the change.
+4. Edit in place. Files say what is true now, with no history, dates or "previously". When a primitive is replaced, delete its file and fix every link to it.
 5. Walk the map again (Step 6), settling what you can yourself. A change to a primitive usually touches the capabilities and interfaces that mention it.
-6. Report every file changed, so the owner can reverse any of it.
+6. Report every file changed, and why, so the owner can reverse any of it.
 
 ## Common Mistakes
 
@@ -271,7 +269,7 @@ Once a project is mapped, changes don't wait for the owner. Make them, and list 
 - **Guessing instead of asking.** The opposite error: settling something only the owner knows because asking felt like friction.
 - **Copying the code into the map.** In a retroactive map, the code shows what was built. The map says what the project is, and where the two differ is a finding, not a reason to bend the map.
 - **Carrying a prototype's lessons across as mechanism.** Keep what turned out to matter. Leave how it was solved.
-- **Rationale in the map.** A "because" in a map file explains why, and the map says what. Take it out, and tell the owner it belongs wherever the project keeps its reasons.
+- **Rationale in the map.** The map says what holds, never why. A "because" in a map file is the wrong content, so leave it out.
 - **Going past the map.** Suggesting a stack, a schema or a first milestone is out of scope even when it seems helpful.
 
 ## Key Principles
@@ -280,12 +278,13 @@ Once a project is mapped, changes don't wait for the owner. Make them, and list 
 - **The core is the design.** The primitives are the abstractions every build shares. Get them right and the rest follows. Leave them open and each build invents its own.
 - **The map is enough, and no more.** Enough for a capable builder to get the core right, and open about everything around it.
 - **Invariants over instructions.** Say what must stay true and let the builder find the way there. Statements about what holds survive a rewrite. Statements about how to build it don't.
-- **Each layer earns the next.** Intent gives the focus, primitives give the words and the behaviour, capabilities do what no one thing does, and interfaces make it all reachable.
+- **Each layer earns the next.** Intent says what it's for, capabilities say what it must do, primitives are what those keep naming and where their behaviour lives, and interfaces make it all reachable.
+- **Start where the owner is.** The owner knows what the project is for and what it must do, so those come first, from them. The agent helps more the deeper it goes, so primitives and interfaces are proposals.
 - **Same kind of thing.** The most valuable move at the primitive layer is noticing that several things are one.
 - **One idea, many rules.** The best primitive has an idea its rules follow from.
 - **Judgment next to a guarantee.** Wherever someone decides, state what is fixed regardless.
 - **Failure is visible.** For every primitive, capability and interface, the map says what the project does when it can't do its job. It never goes quiet.
-- **What and why live apart.** The map changes in place and carries no history or reasoning. A project keeps its reasons wherever it likes.
+- **The map says what holds.** It changes in place, and carries no history and no rationale.
 - **The project owns the map.** It changes when the project changes, in place, and it carries no trace of the features that shaped it.
 - **Rediscovery is fine.** A build from this map will relearn details an earlier attempt already knew. That cost is accepted, in exchange for a map that fixes only what matters.
 
@@ -332,7 +331,7 @@ These marks pull the same way as the rest of the method: few primitives, each wi
 ```
 docs/
   README.md                    how to read the map, copied from templates/README.md
-  INTENT.md                    what it's for, and what would make it pointless
+  INTENT.md                    what it's for
   primitives/<NOUN>.md         what it's made of, and how each thing behaves
   capabilities/<VERB>.md       what it does that no one thing does
   interfaces/<SURFACE>.md      where the outside touches it, and what crosses
@@ -342,7 +341,7 @@ docs/
 
 | Layer | Answers | Named with | Examples |
 |-------|---------|-----------|----------|
-| Intent | What is this for, and what would make it pointless? | The project's name | `INTENT.md` |
+| Intent | What is this for? | The project's name | `INTENT.md` |
 | Primitives | What is it made of, and how does each thing behave? | A singular noun | `MEMORY.md`, `DECK.md`, `QUESTION.md` |
 | Capabilities | What does it do that no one thing does? | A verb | `CONSOLIDATE.md`, `RECALL.md`, `ANSWER.md` |
 | Interfaces | Where does the outside touch it, and what crosses? | The surface's common name | `TOOLS.md`, `HOOKS.md`, `JOBS.md`, `API.md` |
@@ -405,7 +404,7 @@ For the map:
 - Concrete examples in quotes beat abstractions: "is your favorite color still pink?", "wait, why?".
 - Use colons and commas for asides, not dashes.
 - Files are short: a description and a few invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
-- No status, no dates, no rationale, no references to the conversation that wrote it. The map says what holds. A project keeps its reasons wherever it likes.
+- No status, no dates, no rationale, no references to the conversation that wrote it.
 
 ## Templates
 
@@ -418,7 +417,7 @@ Copy these into a project word for word, at the path each one names.
 
 These files are the map of the project. Apart from the intent, each is a short description followed by statements that hold in every build of it.
 
-- [INTENT.md](INTENT.md): what it's for, and what would make it pointless. Read it first.
+- [INTENT.md](INTENT.md): what it's for. Read it first.
 - `primitives/`: what it's made of, and how each thing behaves.
 - `capabilities/`: what it does that no one thing does.
 - `interfaces/`: where the outside touches it, and what crosses.
