@@ -11,6 +11,6 @@ Deciding what the project is takes judgment, and some calls only the owner can m
 - The layers are settled in order, intent, then capabilities, primitives and interfaces, from what the owner has in mind towards what the agent proposes. The capabilities are the owner's own list. The agent proposes the primitives and the interfaces, and writes no proposed layer before the owner agrees to it.
 - A capability whose rules turn out to be all about one primitive is folded into that primitive, and the owner is shown it.
 - An unresolved question stays out of the map and is reported. It's never settled by a guess.
-- Before mapping is done, the whole map is read as a builder with nothing else would read it: every link resolves, every primitive is used, every capability is reached, every promise in the intent is kept, and nothing is built in.
+- Before mapping is done, the whole map is read as a builder with nothing else would read it: every link resolves, every primitive is used, every capability is reached and combines with another, the project's story can be told from its primitives and seams, every promise in the intent is kept, and nothing is built in.
 - Mapping stops at the map. It never picks a stack, writes a plan or writes code.
 - **Once mapped, the map changes without waiting for the owner, and never quietly.** Each change is listed in the report of the work so the owner can reverse it. The intent, and what's deliberately out or deferred, change only with the owner.

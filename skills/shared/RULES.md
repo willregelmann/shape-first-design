@@ -1,6 +1,6 @@
 # Shape-First Design: Shared Rules
 
-Both skills, `map-project` and `develop-project`, follow these rules. This file is their one source: a skill links here instead of restating a rule, so the two can't drift apart.
+Both skills, `map-project` and `develop-project`, follow these rules.
 
 ## Words
 
@@ -11,6 +11,7 @@ Both skills, `map-project` and `develop-project`, follow these rules. This file 
 | **Shape** | The model a person holds of a project: the few things it's made of, each with one idea behind it |
 | **Map** | The shape written down in a project's `docs/`: its intent, primitives, capabilities and interfaces |
 | **Primitive** | A thing the project is made of. The core of the code takes its shape |
+| **Seam** | Where two primitives meet: what one is to the other |
 | **Capability** | A process across primitives that no one primitive owns |
 | **Interface** | A surface where the outside touches the project |
 | **Invariant** | A statement that holds at every moment, in every build |
@@ -18,6 +19,18 @@ Both skills, `map-project` and `develop-project`, follow these rules. This file 
 | **Audit** | Showing whether the code keeps the map, for one change or a whole project |
 
 "User" means someone who uses the project, as in "the user is not nagged". It never means the owner.
+
+## Elegance
+
+The method exists to design elegant systems. **A system is elegant when you'd be comfortable explaining it to someone who already knows its stack.** They'd follow it from a few names, find nothing homemade where something familiar would do, and see why each part is there. A map can't make a system elegant on its own, but a map with the wrong things in it makes sure it won't be.
+
+Three marks, each one a draft or a build can visibly fail:
+
+1. **The seams tell a story.** Told in order, the primitives and their seams are the project's story in a few sentences: "a mind holds memories; each memory rests on its evidence, and how much it's believed is read off that evidence; recalling a memory never changes it, and a newer one supersedes it when it turns out wrong." Someone who has heard it can guess the rest. A story that needs an "except", a primitive that only fits in as an aside, or two primitives with nothing to say to each other, means a seam is in the wrong place.
+2. **Capabilities multiply.** Strong capabilities work on what the others produce, so each one added makes the others worth more, and features come out of how they combine. When anything recalled can be consolidated and anything consolidated can be recalled, neither needs a special case for the other. A capability that serves one feature and feeds nothing only adds. Before adding one, look for the feature in a combination of the ones already there.
+3. **Idioms before inventions.** Reach first for what the stack already gives: the language's own types and patterns, the framework's way of doing the thing, a dependency already in use. A homemade version of something the stack has is a cost every reader pays. The map names no stack, so the build keeps this mark. The map's part is primitives a builder recognises, things that ordinary types, records and patterns can carry, never a private abstraction that every build has to invent machinery for.
+
+These marks pull the same way as the rest of the method: few primitives, each with one idea, few capabilities, and invariants that leave the stack open.
 
 ## The Map
 
@@ -96,5 +109,5 @@ For the map:
 - One idea per bullet. Bold the few statements in each file the project would be a different project without, and no others.
 - Concrete examples in quotes beat abstractions: "is your favorite color still pink?", "wait, why?".
 - Use colons and commas for asides, not dashes.
-- Files are short: a description and four to ten invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
+- Files are short: a description and a few invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
 - No status, no dates, no rationale, no references to the conversation that wrote it.

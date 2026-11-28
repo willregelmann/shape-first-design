@@ -12,7 +12,7 @@ tags:
 
 Do a piece of work in a project that has a map: the first build, a feature, a fix or a refactor. The map in `docs/` says what the project is and what must always hold. This skill keeps the code and the map true to each other while the work gets done.
 
-Capable models write excellent code but drift from structure, one reasonable change at a time. Good code and an intuitive model go together, so the map fixes the model: the core abstractions, in words a person can hold. This skill keeps every change inside them, so someone who has read the map can still predict the code, and makes drift visible the moment it happens rather than months later. When the code fights the map, that's evidence about the map too.
+The goal is an elegant system: one you'd be comfortable explaining to someone who already knows its stack. Capable models write excellent code but drift from that, one reasonable change at a time: a homemade version of what the framework already does, a new path for a feature two capabilities already combine into, a module boundary that cuts across a seam. The map fixes the model, the core abstractions in words a person can hold. This skill keeps every change inside them and idiomatic in its stack, so someone who has read the map can still predict the code, and it makes drift visible the moment it happens rather than months later. When the code fights the map, that's evidence about the map too. [Elegance](#elegance), in the shared rules, says what to aim for.
 
 **Read [the shared rules](#shared-rules) first.** They're at the end of this file: the words, the map's layout and layers, what counts as an invariant, the writing style, and the templates. They come from one source shared by both skills.
 
@@ -31,7 +31,7 @@ Each piece of work delivers:
 | 3 | Build | Code whose core is named and bounded by the primitives |
 | 4 | Audit | A failing-when-broken check for each touched invariant, run and reported |
 | 5 | Reconcile | Code, map and plans agree, in the same change |
-| 6 | Report | What changed, invariant by invariant |
+| 6 | Report | What changed and what it's built from, the invariants it touched, and the map changes |
 
 To audit a whole project against its map rather than make a change, go to [Auditing a Project](#auditing-a-project).
 
@@ -42,7 +42,7 @@ To audit a whole project against its map rather than make a change, go to [Audit
 Read `docs/README.md` and `docs/INTENT.md`. Then read every map file the work touches: the primitives it changes or relies on, the capabilities it runs inside, the surfaces it's reached through. For a first build, read the whole map.
 
 - **No map?** Stop. Say so, and offer `map-project`. Don't sketch a map inline to get going: a map made in passing hasn't been agreed with the owner.
-- **The map looks incomplete** (a missing README, a capability nothing reaches)? Note it in the report. Fixing the map is `map-project`'s job.
+- **The map looks incomplete** (a missing README, a capability nothing reaches)? Note it in the report. Fixing the map is `map-project`'s job: when the work depends on the gap, close it there first.
 - Where the map says nothing, the choice is yours. Don't treat silence as a constraint, and don't fill it with invariants of your own.
 
 ### 2. Place the Change
@@ -51,6 +51,7 @@ Before writing code, write down in a few lines: which primitives the work touche
 
 Then decide whether the work changes the map:
 
+- **Combine before adding.** If the feature can come from capabilities and primitives already there, working together, that combination is the change: say which ones combine. A new capability is a map change, and it's the answer only when no combination fits.
 - **It changes the map** when it adds, removes, merges or splits a primitive, changes what an invariant says, adds or folds a capability, or adds or changes a surface. Take it through `map-project`'s "Changing the Map", and continue once the map says the new thing. It doesn't wait for the owner unless it touches the intent or what's deliberately out or deferred.
 - **It doesn't** when it makes the code do what the map already says, or chooses how something is built where the map is silent. A bug fix that makes the code keep an invariant is not a map change. A fix that changes what holds is.
 - **A name is a signal.** If the core of the code needs a word the map doesn't have, the map is probably missing a primitive. Treat it as a map change.
@@ -60,14 +61,16 @@ Then decide whether the work changes the map:
 
 **The core of the code takes the primitives' shape.** Name its central types or modules after the primitives, keep their boundaries, and hold each primitive's invariants inside it: in its constructors and methods, in the store's own constraints, wherever the primitive lives. The names in the code are the map's names. A synonym in the code is the first step of drift. **Nothing joins the core that the map doesn't name:** before adding a type, a name or a rule to the core, find the primitive it belongs to. If one fits, extend it. If none does, the map changes first.
 
-- **Capabilities** are processes across primitives. They can be functions, services or jobs. They call the primitives' rules and never re-implement them.
+- **Idioms before inventions.** Reach first for what the stack gives: the language's own types and patterns, the framework's way of doing the thing, a dependency already in use. A primitive is usually best held the stack's ordinary way, as a class, a record or a model, with its rules in its own methods and constraints. Write machinery of your own only when nothing idiomatic fits, and say in the report what was missing.
+- **The code's seams are the map's seams.** Modules meet where primitives meet, and a call between them reads as the relation the map's story names. A dependency between parts of the core that the story doesn't have is drift.
+- **Capabilities** are processes across primitives. They can be functions, services or jobs. They call the primitives' rules and never re-implement them. Build them to work on what each other produce, so they combine without special cases.
 - **Surfaces** translate. An adapter for a tool, a hook, an endpoint or a screen maps the outside onto the core and holds no rules of its own. A behaviour that differs by host or client is a bug.
 - **Judgment** sits where the map says it does. Where a person or a model decides, the guarantee the map places beside the decision is enforced in code whatever the decision is.
 - **Failure is visible.** Where the map says what happens when something can't do its job, build exactly that. Never a silent fallback.
 - **When the code fights the map, suspect the map.** A special case or flag for one kind of thing, a rule that keeps wanting to live outside its primitive, a name that won't fit, or a change that needs edits in many places for one idea: each is a sign that the map has the wrong things in it, or the code has drifted from it. Say which, with the case. Fix a map flaw through `map-project`, and fix drifted code in the code. Don't smooth it over.
-- **Everything around the core is the builder's call:** stack, storage, protocols, layout. Make those choices well.
+- **Everything around the core is the builder's call:** stack, storage, protocols, layout.
 
-Point from the code to the map where an invariant is enforced, for example a docstring naming `docs/primitives/MEMORY.md`. Never copy the map's reasoning into comments.
+Point from the code to the map where an invariant is enforced, for example a docstring naming `docs/primitives/MEMORY.md`, rather than copying the invariant into a comment, so it's stated in one place.
 
 ### 4. Audit
 
@@ -99,12 +102,24 @@ Before finishing, make the code, the map and any plan agree, in the same change:
 
 ### 6. Report
 
-Report the change in a few sentences, then, invariant by invariant, what was touched and how it's checked:
+The report has three parts.
+
+**The change, as you'd explain it to someone who knows the stack.** A few sentences, then a short list of what the change is built from:
+
+- **Reused from the stack:** the language features, standard library modules, framework parts and dependencies it leans on, by name.
+- **Combined:** the capabilities and primitives already in the project that it works through.
+- **Homemade:** anything written where the stack might have had something, each with what the stack was missing. Say "nothing" when there's nothing.
+
+If the explanation needs an apology, say so: that's a finding.
+
+**The invariants**, one by one: what was touched and how it's checked.
 
 | Invariant | Map file | Check | Result |
 |---|---|---|---|
 
-Results are **passes**, **fails** (with output), or **unchecked** (with why). Then list every change made to the map, so the owner can reverse it, anything that needs the owner (the intent, or what's out or deferred), and anything in the map that looked wrong.
+Results are **passes**, **fails** (with output), or **unchecked** (with why).
+
+**The map**: every change made to the map, so the owner can reverse it, anything that needs the owner (the intent, or what's out or deferred), and anything in the map that looked wrong.
 
 ## Auditing a Project
 
@@ -125,13 +140,16 @@ When asked whether the code still matches the map, audit the whole project witho
    A measurement that's only reported is not a check, and neither is a scenario whose pass rate fails nothing. A check counts only if crossing its threshold fails the build.
 4. **Prove the important checks can fail.** For the bold invariants, break the guarding code in a copy of the project, never the project itself, and watch the check fail. Report which checks were proven this way.
 5. **Audit what agents are told, not just what the code does.** Guides, prompts, skills and agent instructions can teach a rule the map doesn't hold, and a test can assert a broken behaviour. Both are findings, and neither is proof the code is right.
-6. Check the core's shape: primitives with no home in the code, primitive rules held outside their primitive, names in the code that differ from the map's, and types in the core for a case a primitive already covers.
+6. Check the core's shape: primitives with no home in the code, primitive rules held outside their primitive, names in the code that differ from the map's, types in the core for a case a primitive already covers, module boundaries that cut across the map's seams, and homemade machinery where the stack has an idiom.
 7. Report the verdict table and the shape findings, worst first, and anything in the map itself that looked wrong or can't be tested as written. Propose fixes, and make them only when asked.
 
 ## Common Mistakes
 
 - **Rules outside their primitive.** A service or helper that checks a primitive's invariants leaves the primitive as bare data, and the next caller skips the check. Move the rule into the primitive.
 - **A new type for a case a primitive covers.** A second type beside the one the map names splits one idea in two, and every rule has to be kept in both. Extend the primitive.
+- **Inventing what the stack has.** A homemade event bus, validation layer or retry loop where the framework or a dependency already in use does the job. Every reader pays for it.
+- **A new path per feature.** A feature built as its own capability when existing ones combine into it. The project grows by addition, and the next feature needs another path.
+- **Boundaries across seams.** A module holding half of two primitives, or a dependency the map's story doesn't have, makes the code tell a different story from the map.
 - **Synonyms in the code.** Calling a memory a "record" or a namespace a "scope" in the code splits the vocabulary, and the map stops describing the code.
 - **Editing the map mid-feature.** Changing a map file to make the code fit skips the walk. Route it through `map-project`.
 - **Forcing the code to fit.** Special cases and flags that make awkward code pass leave the map describing a project the code isn't. Awkward code is evidence: act on it, out loud.
@@ -147,6 +165,7 @@ When asked whether the code still matches the map, audit the whole project witho
 
 ## Key Principles
 
+- **Elegance is the goal.** Someone who knows the stack follows the code from the map's story without surprise: idioms before inventions, seams where the map puts them, capabilities that combine.
 - **The map leads, and the code follows.** When the two disagree, the code changes or the map changes through `map-project`. Never the code alone, quietly. Code that's hard to write from the map is a reason to look at the map.
 - **The core keeps the primitives' shape.** Same names, same boundaries, rules held where they belong. Everything around it is the builder's call.
 - **An invariant without a check is a hope.** Every invariant touched gets a check that names it and has been seen to fail.
@@ -160,7 +179,7 @@ When asked whether the code still matches the map, audit the whole project witho
 
 These rules come from `skills/shared/RULES.md`, the one source both skills share.
 
-Both skills, `map-project` and `develop-project`, follow these rules. This file is their one source: a skill links here instead of restating a rule, so the two can't drift apart.
+Both skills, `map-project` and `develop-project`, follow these rules.
 
 ### Words
 
@@ -171,6 +190,7 @@ Both skills, `map-project` and `develop-project`, follow these rules. This file 
 | **Shape** | The model a person holds of a project: the few things it's made of, each with one idea behind it |
 | **Map** | The shape written down in a project's `docs/`: its intent, primitives, capabilities and interfaces |
 | **Primitive** | A thing the project is made of. The core of the code takes its shape |
+| **Seam** | Where two primitives meet: what one is to the other |
 | **Capability** | A process across primitives that no one primitive owns |
 | **Interface** | A surface where the outside touches the project |
 | **Invariant** | A statement that holds at every moment, in every build |
@@ -178,6 +198,18 @@ Both skills, `map-project` and `develop-project`, follow these rules. This file 
 | **Audit** | Showing whether the code keeps the map, for one change or a whole project |
 
 "User" means someone who uses the project, as in "the user is not nagged". It never means the owner.
+
+### Elegance
+
+The method exists to design elegant systems. **A system is elegant when you'd be comfortable explaining it to someone who already knows its stack.** They'd follow it from a few names, find nothing homemade where something familiar would do, and see why each part is there. A map can't make a system elegant on its own, but a map with the wrong things in it makes sure it won't be.
+
+Three marks, each one a draft or a build can visibly fail:
+
+1. **The seams tell a story.** Told in order, the primitives and their seams are the project's story in a few sentences: "a mind holds memories; each memory rests on its evidence, and how much it's believed is read off that evidence; recalling a memory never changes it, and a newer one supersedes it when it turns out wrong." Someone who has heard it can guess the rest. A story that needs an "except", a primitive that only fits in as an aside, or two primitives with nothing to say to each other, means a seam is in the wrong place.
+2. **Capabilities multiply.** Strong capabilities work on what the others produce, so each one added makes the others worth more, and features come out of how they combine. When anything recalled can be consolidated and anything consolidated can be recalled, neither needs a special case for the other. A capability that serves one feature and feeds nothing only adds. Before adding one, look for the feature in a combination of the ones already there.
+3. **Idioms before inventions.** Reach first for what the stack already gives: the language's own types and patterns, the framework's way of doing the thing, a dependency already in use. A homemade version of something the stack has is a cost every reader pays. The map names no stack, so the build keeps this mark. The map's part is primitives a builder recognises, things that ordinary types, records and patterns can carry, never a private abstraction that every build has to invent machinery for.
+
+These marks pull the same way as the rest of the method: few primitives, each with one idea, few capabilities, and invariants that leave the stack open.
 
 ### The Map
 
@@ -256,7 +288,7 @@ For the map:
 - One idea per bullet. Bold the few statements in each file the project would be a different project without, and no others.
 - Concrete examples in quotes beat abstractions: "is your favorite color still pink?", "wait, why?".
 - Use colons and commas for asides, not dashes.
-- Files are short: a description and four to ten invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
+- Files are short: a description and a few invariants. A file that keeps growing is usually two things, or a thing still missing its idea.
 - No status, no dates, no rationale, no references to the conversation that wrote it.
 
 ## Templates

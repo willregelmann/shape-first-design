@@ -2,9 +2,9 @@
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Agent skills for designing a project shape first: find the few things it's made of, write down what must always hold about them as a map, and develop it by that map. The map says what the project is for, what it's made of, what it does and where the outside touches it, as statements that must always hold.
+Agent skills for designing elegant systems, shape first: find the few things it's made of, write down what must always hold about them as a map, and develop it by that map. The map says what the project is for, what it's made of, what it does and where the outside touches it, as statements that must always hold.
 
-Good code and an intuitive mental model go together. Code someone can explain with a few things is easy to change, and code that's hard to explain is usually built on the wrong things. Capable models write excellent code but rarely beautiful structure, because structure comes from the abstractions. So the map's main job is to find the few things the project is made of, chosen so its behaviour follows from them, and fix them as the core every build shares: someone who has read the map should be able to predict the code. It's meant to be enough, on its own, for a capable agent to build a working project of the right shape, with the stack and everything around the core left open. It lives with the project, not with a feature.
+A system is elegant when you'd be comfortable explaining it to someone who already knows its stack. Its seams tell a story: you can hold the whole system in mind from its primitives and how they meet. Its capabilities multiply: each one works on what the others produce, so features come from how they combine. And it reaches for the stack's own idioms before inventing anything. Capable models write excellent code but rarely elegant structure, because structure comes from the abstractions. So the map's main job is to find the few things the project is made of, chosen so its behaviour follows from them, and fix them as the core every build shares: someone who has read the map should be able to predict the code. It's meant to be enough, on its own, for a capable agent to build a working project of the right shape, with the stack and everything around the core left open. It lives with the project, not with a feature.
 
 ## Skills
 

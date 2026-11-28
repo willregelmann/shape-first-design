@@ -72,7 +72,7 @@ def every_map_file_except_the_intent_has_invariants():
 
 @check
 def a_files_rules_stay_few():
-    """docs/primitives/PRIMITIVE.md: a primitive's rules stay few (the shared rules: four to ten per file)."""
+    """docs/primitives/PRIMITIVE.md: a primitive's rules stay few (past ten is where an abstraction is missing)."""
     return [f"{p.relative_to(ROOT)} has {len(invariants(p))} invariants"
             for p in layer_files() if len(invariants(p)) > 10]
 
@@ -117,7 +117,8 @@ def each_capability_is_started_by_exactly_one_skill():
 def shared_rules_have_one_source():
     """docs/interfaces/SKILLS.md: a rule both skills rely on has one source, and neither restates it."""
     markers = ["What Counts as an Invariant", "Writing Style", "1. **Always.**",
-               "**Naming a technology.**", "**Across primitives.**", "| **Owner** |"]
+               "**Naming a technology.**", "**Across primitives.**", "| **Owner** |",
+               "**A system is elegant when", "1. **The seams tell a story.**"]
     bad = []
     for skill in sorted(SKILLS.glob("*/SKILL.md")):
         text = re.sub(r"<!-- shared:start.*?<!-- shared:end -->", "", skill.read_text(), flags=re.S)

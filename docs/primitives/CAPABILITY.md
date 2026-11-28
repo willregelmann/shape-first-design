@@ -7,6 +7,7 @@ Where a person or a model decides something inside a capability, its file names 
 ## Invariants
 
 - **A capability spans primitives.** One whose rules are all about one primitive is part of that primitive, and has no file of its own.
+- **Capabilities multiply.** Each one works on what another produces, or produces what another or a surface works on, so features come from how they combine. One that serves a single feature and feeds nothing is a sign a general capability is missing.
 - **Wherever judgment sits, a guarantee sits beside it.** "The agent decides when to ask" is always followed by what is fixed whatever the agent decides.
 - It relies on the primitives' [invariants](INVARIANT.md) and never restates them differently.
 - It says what happens when it can't do its job, and never fails silently.
